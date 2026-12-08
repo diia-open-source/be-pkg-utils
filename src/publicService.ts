@@ -170,6 +170,29 @@ export const PublicServiceUtils = {
         return cleanPhoneNumber.slice(countryCode.value.length)
     },
 
+    /**
+     * Checks the full phone number against the validation of the phone code
+     *
+     * @param phoneNumber - Full phone number: country code and number
+     * @param phoneCodeValue - Phone country code in ISO 3166-1 alpha-2 format
+     *
+     * @example
+     * isPhoneNumberValid('48123456789', 'pl') // true
+     *
+     * @example
+     * isPhoneNumberValid('49123456789', 'pl') // false
+     */
+    isPhoneNumberValid(phoneNumber: string, phoneCodeValue: string): boolean {
+        const phoneCode = phoneCodes.find((code) => code.id === phoneCodeValue)
+        if (!phoneCode) {
+            return false
+        }
+
+        // The patterns come from the phone codes dictionary, not from the input
+        // oxlint-disable-next-line security/detect-non-literal-regexp
+        return phoneCode.validation.every(({ regexp }) => new RegExp(regexp).test(phoneNumber.replace(/^\+/, ''))) // nosemgrep: eslint.detect-non-literal-regexp, nodejs_scan.javascript-dos-rule-regex_dos
+    },
+
     extractPhoneNumberSafe(phoneNumber: string, phoneCodeValue: string, logger: Logger): string | undefined {
         try {
             return this.extractPhoneNumber(phoneNumber, phoneCodeValue)

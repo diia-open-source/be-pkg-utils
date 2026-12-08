@@ -1,5 +1,10 @@
-import { InputPhoneCodeItem } from '@diia-inhouse/design-system'
+import { InputPhoneCodeItem, ValidationAtm } from '@diia-inhouse/design-system'
 import { phoneNumberWithoutPlusValidation } from '@diia-inhouse/validators'
+
+/** The regexp is matched against the full number: country code and number, digits only. */
+function toPhoneValidation(regexp: string): ValidationAtm {
+    return { regexp, flags: ['i'], errorMessage: 'Упс, ви ввели неправильний номер телефону.' }
+}
 
 export const phoneCodes: InputPhoneCodeItem[] = [
     {
@@ -10,7 +15,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '247',
         icon: '🇦🇨',
         description: '🇦🇨 Острів Вознесіння (+247)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^247\d{5,6}$`)],
     },
     {
         id: 'ad',
@@ -20,7 +25,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '376',
         icon: '🇦🇩',
         description: '🇦🇩 Андорра (+376)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^376\d{6,9}$`)],
     },
     {
         id: 'ae',
@@ -30,7 +35,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '971',
         icon: '🇦🇪',
         description: '🇦🇪 ОАЕ (+971)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^971\d{8,9}$`)],
     },
     {
         id: 'af',
@@ -40,7 +45,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '93',
         icon: '🇦🇫',
         description: '🇦🇫 Афганістан (+93)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^93\d{9}$`)],
     },
     {
         id: 'ag',
@@ -50,7 +55,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇦🇬',
         description: '🇦🇬 Антигуа і Барбуда (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1268\d{7}$`)],
     },
     {
         id: 'ai',
@@ -60,7 +65,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇦🇮',
         description: '🇦🇮 Ангілья (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1264\d{7}$`)],
     },
     {
         id: 'al',
@@ -70,7 +75,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '355',
         icon: '🇦🇱',
         description: '🇦🇱 Албанія (+355)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^355\d{8,9}$`)],
     },
     {
         id: 'am',
@@ -80,7 +85,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '374',
         icon: '🇦🇲',
         description: '🇦🇲 Вірменія (+374)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^374\d{8}$`)],
     },
     {
         id: 'ao',
@@ -90,7 +95,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '244',
         icon: '🇦🇴',
         description: '🇦🇴 Ангола (+244)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^244\d{9}$`)],
     },
     {
         id: 'ar',
@@ -100,7 +105,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '54',
         icon: '🇦🇷',
         description: '🇦🇷 Аргентина (+54)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^54\d{10,11}$`)],
     },
     {
         id: 'as',
@@ -110,7 +115,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇦🇸',
         description: '🇦🇸 Американське Самоа (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1684\d{7}$`)],
     },
     {
         id: 'at',
@@ -120,7 +125,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '43',
         icon: '🇦🇹',
         description: '🇦🇹 Австрія (+43)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^43\d{4,13}$`)],
     },
     {
         id: 'au',
@@ -130,7 +135,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '61',
         icon: '🇦🇺',
         description: '🇦🇺 Австралія (+61)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^61\d{9}$`)],
     },
     {
         id: 'aw',
@@ -140,7 +145,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '297',
         icon: '🇦🇼',
         description: '🇦🇼 Аруба (+297)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^297\d{7}$`)],
     },
     {
         id: 'ax',
@@ -150,7 +155,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '358',
         icon: '🇦🇽',
         description: '🇦🇽 Аландські острови (+358)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^358\d{5,12}$`)],
     },
     {
         id: 'az',
@@ -160,7 +165,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '994',
         icon: '🇦🇿',
         description: '🇦🇿 Азербайджан (+994)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^994\d{9}$`)],
     },
     {
         id: 'ba',
@@ -170,7 +175,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '387',
         icon: '🇧🇦',
         description: '🇧🇦 Боснія і Герцеговина (+387)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^387\d{8,9}$`)],
     },
     {
         id: 'bb',
@@ -180,7 +185,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇧🇧',
         description: '🇧🇧 Барбадос (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1246\d{7}$`)],
     },
     {
         id: 'bd',
@@ -190,7 +195,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '880',
         icon: '🇧🇩',
         description: '🇧🇩 Бангладеш (+880)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^880\d{6,10}$`)],
     },
     {
         id: 'be',
@@ -200,7 +205,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '32',
         icon: '🇧🇪',
         description: '🇧🇪 Бельгія (+32)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^32\d{8,9}$`)],
     },
     {
         id: 'bf',
@@ -210,7 +215,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '226',
         icon: '🇧🇫',
         description: '🇧🇫 Буркіна-Фасо (+226)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^226\d{8}$`)],
     },
     {
         id: 'bg',
@@ -220,7 +225,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '359',
         icon: '🇧🇬',
         description: '🇧🇬 Болгарія (+359)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^359\d{6,9}$`)],
     },
     {
         id: 'bh',
@@ -230,7 +235,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '973',
         icon: '🇧🇭',
         description: '🇧🇭 Бахрейн (+973)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^973\d{8}$`)],
     },
     {
         id: 'bi',
@@ -240,7 +245,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '257',
         icon: '🇧🇮',
         description: '🇧🇮 Бурунді (+257)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^257\d{8}$`)],
     },
     {
         id: 'bj',
@@ -250,7 +255,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '229',
         icon: '🇧🇯',
         description: '🇧🇯 Бенін (+229)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^229\d{8,10}$`)],
     },
     {
         id: 'bl',
@@ -260,7 +265,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '590',
         icon: '🇧🇱',
         description: '🇧🇱 Сен-Бартелемі (+590)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^590\d{9}$`)],
     },
     {
         id: 'bm',
@@ -270,7 +275,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇧🇲',
         description: '🇧🇲 Бермудські острови (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1441\d{7}$`)],
     },
     {
         id: 'bn',
@@ -280,7 +285,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '673',
         icon: '🇧🇳',
         description: '🇧🇳 Бруней (+673)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^673\d{7}$`)],
     },
     {
         id: 'bo',
@@ -290,7 +295,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '591',
         icon: '🇧🇴',
         description: '🇧🇴 Болівія (+591)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^591\d{8}$`)],
     },
     {
         id: 'bq',
@@ -300,7 +305,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '599',
         icon: '🇧🇶',
         description: '🇧🇶 Карибські Нідерланди (+599)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^599\d{7}$`)],
     },
     {
         id: 'br',
@@ -310,7 +315,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '55',
         icon: '🇧🇷',
         description: '🇧🇷 Бразилія (+55)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^55\d{10,11}$`)],
     },
     // 2
     {
@@ -321,7 +326,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇧🇸',
         description: '🇧🇸 Багамські острови (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1242\d{7}$`)],
     },
     {
         id: 'bt',
@@ -331,7 +336,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '975',
         icon: '🇧🇹',
         description: '🇧🇹 Бутан (+975)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^975\d{7,8}$`)],
     },
     {
         id: 'bw',
@@ -341,7 +346,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '267',
         icon: '🇧🇼',
         description: '🇧🇼 Ботсвана (+267)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^267\d{7,8}$`)],
     },
     {
         id: 'by',
@@ -351,7 +356,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '375',
         icon: '🇧🇾',
         description: '🇧🇾 Білорусь (+375)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^375\d{9,11}$`)],
     },
     {
         id: 'bz',
@@ -361,7 +366,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '501',
         icon: '🇧🇿',
         description: '🇧🇿 Беліз (+501)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^501\d{7}$`)],
     },
     {
         id: 'ca',
@@ -371,7 +376,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇨🇦',
         description: '🇨🇦 Канада (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1[2-9]\d{9}$`)],
     },
     {
         id: 'cc',
@@ -381,7 +386,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '61',
         icon: '🇨🇨',
         description: '🇨🇨 Кокосові острови (+61)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^61\d{9}$`)],
     },
     {
         id: 'cd',
@@ -391,7 +396,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '243',
         icon: '🇨🇩',
         description: '🇨🇩 ДР Конго (+243)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^243\d{7,10}$`)],
     },
     {
         id: 'cf',
@@ -401,7 +406,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '236',
         icon: '🇨🇫',
         description: '🇨🇫 ЦАР (+236)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^236\d{8}$`)],
     },
     {
         id: 'cg',
@@ -411,7 +416,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '242',
         icon: '🇨🇬',
         description: '🇨🇬 Республіка Конго (+242)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^242\d{9}$`)],
     },
     {
         id: 'ch',
@@ -421,7 +426,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '41',
         icon: '🇨🇭',
         description: '🇨🇭 Швейцарія (+41)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^41\d{9}$`)],
     },
     {
         id: 'ci',
@@ -431,7 +436,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '225',
         icon: '🇨🇮',
         description: "🇨🇮 Кот-д'Івуар (+225)",
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^225\d{10}$`)],
     },
     {
         id: 'ck',
@@ -441,7 +446,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '682',
         icon: '🇨🇰',
         description: '🇨🇰 Острови Кука (+682)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^682\d{5}$`)],
     },
     {
         id: 'cl',
@@ -451,7 +456,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '56',
         icon: '🇨🇱',
         description: '🇨🇱 Чилі (+56)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^56\d{9}$`)],
     },
     {
         id: 'cm',
@@ -461,7 +466,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '237',
         icon: '🇨🇲',
         description: '🇨🇲 Камерун (+237)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^237\d{9}$`)],
     },
     {
         id: 'cn',
@@ -471,7 +476,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '86',
         icon: '🇨🇳',
         description: '🇨🇳 Китай (+86)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^86\d{7,11}$`)],
     },
     {
         id: 'co',
@@ -481,7 +486,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '57',
         icon: '🇨🇴',
         description: '🇨🇴 Колумбія (+57)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^57\d{8,10}$`)],
     },
     {
         id: 'cr',
@@ -491,7 +496,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '506',
         icon: '🇨🇷',
         description: '🇨🇷 Коста-Рика (+506)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^506\d{8}$`)],
     },
     {
         id: 'cu',
@@ -501,7 +506,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '53',
         icon: '🇨🇺',
         description: '🇨🇺 Куба (+53)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^53\d{6,10}$`)],
     },
     {
         id: 'cv',
@@ -511,7 +516,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '238',
         icon: '🇨🇻',
         description: '🇨🇻 Кабо-Верде (+238)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^238\d{7}$`)],
     },
     {
         id: 'cw',
@@ -521,7 +526,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '599',
         icon: '🇨🇼',
         description: '🇨🇼 Кюрасао (+599)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^599\d{7,8}$`)],
     },
     {
         id: 'cx',
@@ -531,7 +536,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '61',
         icon: '🇨🇽',
         description: '🇨🇽 Острів Різдва (+61)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^61\d{9}$`)],
     },
     {
         id: 'cy',
@@ -541,7 +546,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '357',
         icon: '🇨🇾',
         description: '🇨🇾 Кіпр (+357)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^357\d{8}$`)],
     },
     {
         id: 'cz',
@@ -551,7 +556,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '420',
         icon: '🇨🇿',
         description: '🇨🇿 Чехія (+420)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^420\d{9}$`)],
     },
     {
         id: 'de',
@@ -561,7 +566,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '49',
         icon: '🇩🇪',
         description: '🇩🇪 Німеччина (+49)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^49\d{5,15}$`)],
     },
     {
         id: 'dj',
@@ -571,7 +576,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '253',
         icon: '🇩🇯',
         description: '🇩🇯 Джибуті (+253)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^253\d{8}$`)],
     },
     {
         id: 'dk',
@@ -581,7 +586,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '45',
         icon: '🇩🇰',
         description: '🇩🇰 Данія (+45)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^45\d{8}$`)],
     },
     {
         id: 'dm',
@@ -591,7 +596,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇩🇲',
         description: '🇩🇲 Домініка (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1767\d{7}$`)],
     },
     {
         id: 'do',
@@ -601,7 +606,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇩🇴',
         description: '🇩🇴 Домініканська Республіка (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1(809|829|849)\d{7}$`)],
     },
     {
         id: 'dz',
@@ -611,7 +616,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '213',
         icon: '🇩🇿',
         description: '🇩🇿 Алжир (+213)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^213\d{8,9}$`)],
     },
     {
         id: 'ec',
@@ -621,7 +626,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '593',
         icon: '🇪🇨',
         description: '🇪🇨 Еквадор (+593)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^593\d{8,9}$`)],
     },
     {
         id: 'ee',
@@ -631,7 +636,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '372',
         icon: '🇪🇪',
         description: '🇪🇪 Естонія (+372)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^372\d{7,8}$`)],
     },
     {
         id: 'eg',
@@ -641,7 +646,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '20',
         icon: '🇪🇬',
         description: '🇪🇬 Єгипет (+20)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^20\d{8,10}$`)],
     },
     {
         id: 'eh',
@@ -651,7 +656,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '212',
         icon: '🇪🇭',
         description: '🇪🇭 Західна Сахара (+212)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^212\d{9}$`)],
     },
     {
         id: 'er',
@@ -661,7 +666,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '291',
         icon: '🇪🇷',
         description: '🇪🇷 Еритрея (+291)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^291\d{7}$`)],
     },
     {
         id: 'es',
@@ -671,7 +676,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '34',
         icon: '🇪🇸',
         description: '🇪🇸 Іспанія (+34)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^34\d{9}$`)],
     },
     {
         id: 'et',
@@ -681,7 +686,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '251',
         icon: '🇪🇹',
         description: '🇪🇹 Ефіопія (+251)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^251\d{9}$`)],
     },
     {
         id: 'fi',
@@ -691,7 +696,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '358',
         icon: '🇫🇮',
         description: '🇫🇮 Фінляндія (+358)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^358\d{5,12}$`)],
     },
     {
         id: 'fj',
@@ -701,7 +706,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '679',
         icon: '🇫🇯',
         description: '🇫🇯 Фіджі (+679)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^679\d{7}$`)],
     },
     {
         id: 'fk',
@@ -711,7 +716,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '500',
         icon: '🇫🇰',
         description: '🇫🇰 Фолклендські острови (+500)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^500\d{5}$`)],
     },
     {
         id: 'fm',
@@ -721,7 +726,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '691',
         icon: '🇫🇲',
         description: '🇫🇲 Мікронезія (+691)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^691\d{7}$`)],
     },
     {
         id: 'fo',
@@ -731,7 +736,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '298',
         icon: '🇫🇴',
         description: '🇫🇴 Фарерські острови (+298)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^298\d{6}$`)],
     },
     {
         id: 'fr',
@@ -741,7 +746,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '33',
         icon: '🇫🇷',
         description: '🇫🇷 Франція (+33)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^33\d{9}$`)],
     },
     {
         id: 'ga',
@@ -751,7 +756,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '241',
         icon: '🇬🇦',
         description: '🇬🇦 Габон (+241)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^241\d{7,8}$`)],
     },
     {
         id: 'gb',
@@ -761,7 +766,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '44',
         icon: '🇬🇧',
         description: '🇬🇧 Велика Британія (+44)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^44\d{9,10}$`)],
     },
     {
         id: 'gd',
@@ -771,7 +776,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇬🇩',
         description: '🇬🇩 Гренада (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1473\d{7}$`)],
     },
     {
         id: 'ge',
@@ -781,7 +786,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '995',
         icon: '🇬🇪',
         description: '🇬🇪 Грузія (+995)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^995\d{9}$`)],
     },
     {
         id: 'gf',
@@ -791,7 +796,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '594',
         icon: '🇬🇫',
         description: '🇬🇫 Французька Гвіана (+594)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^594\d{9}$`)],
     },
     {
         id: 'gg',
@@ -801,7 +806,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '44',
         icon: '🇬🇬',
         description: '🇬🇬 Гернсі (+44)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^44\d{10}$`)],
     },
     {
         id: 'gh',
@@ -811,7 +816,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '233',
         icon: '🇬🇭',
         description: '🇬🇭 Гана (+233)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^233\d{9}$`)],
     },
     {
         id: 'gi',
@@ -821,7 +826,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '350',
         icon: '🇬🇮',
         description: '🇬🇮 Гібралтар (+350)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^350\d{8}$`)],
     },
     {
         id: 'gl',
@@ -831,7 +836,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '299',
         icon: '🇬🇱',
         description: '🇬🇱 Гренландія (+299)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^299\d{6}$`)],
     },
     {
         id: 'gm',
@@ -841,7 +846,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '220',
         icon: '🇬🇲',
         description: '🇬🇲 Гамбія (+220)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^220\d{7}$`)],
     },
     {
         id: 'gn',
@@ -851,7 +856,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '224',
         icon: '🇬🇳',
         description: '🇬🇳 Гвінея (+224)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^224\d{8,9}$`)],
     },
     {
         id: 'gp',
@@ -861,7 +866,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '590',
         icon: '🇬🇵',
         description: '🇬🇵 Гваделупа (+590)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^590\d{9}$`)],
     },
     {
         id: 'gq',
@@ -871,7 +876,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '240',
         icon: '🇬🇶',
         description: '🇬🇶 Екваторіальна Гвінея (+240)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^240\d{9}$`)],
     },
     {
         id: 'gr',
@@ -881,7 +886,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '30',
         icon: '🇬🇷',
         description: '🇬🇷 Греція (+30)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^30\d{10}$`)],
     },
     {
         id: 'gt',
@@ -891,7 +896,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '502',
         icon: '🇬🇹',
         description: '🇬🇹 Гватемала (+502)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^502\d{8}$`)],
     },
     // 4
     {
@@ -902,7 +907,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇬🇺',
         description: '🇬🇺 Гуам (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1671\d{7}$`)],
     },
     {
         id: 'gw',
@@ -912,7 +917,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '245',
         icon: '🇬🇼',
         description: '🇬🇼 Гвінея-Бісау (+245)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^245\d{7,9}$`)],
     },
     {
         id: 'gy',
@@ -922,7 +927,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '592',
         icon: '🇬🇾',
         description: '🇬🇾 Гаяна (+592)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^592\d{7}$`)],
     },
     {
         id: 'hk',
@@ -932,7 +937,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '852',
         icon: '🇭🇰',
         description: '🇭🇰 Гонконг (+852)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^852\d{8}$`)],
     },
     {
         id: 'hn',
@@ -942,7 +947,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '504',
         icon: '🇭🇳',
         description: '🇭🇳 Гондурас (+504)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^504\d{8}$`)],
     },
     {
         id: 'hr',
@@ -952,7 +957,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '385',
         icon: '🇭🇷',
         description: '🇭🇷 Хорватія (+385)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^385\d{8,9}$`)],
     },
     {
         id: 'ht',
@@ -962,7 +967,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '509',
         icon: '🇭🇹',
         description: '🇭🇹 Гаїті (+509)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^509\d{8}$`)],
     },
     {
         id: 'hu',
@@ -972,7 +977,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '36',
         icon: '🇭🇺',
         description: '🇭🇺 Угорщина (+36)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^36\d{8,9}$`)],
     },
     {
         id: 'id',
@@ -982,7 +987,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '62',
         icon: '🇮🇩',
         description: '🇮🇩 Індонезія (+62)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^62\d{7,12}$`)],
     },
     {
         id: 'ie',
@@ -992,7 +997,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '353',
         icon: '🇮🇪',
         description: '🇮🇪 Ірландія (+353)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^353\d{7,10}$`)],
     },
     {
         id: 'il',
@@ -1002,7 +1007,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '972',
         icon: '🇮🇱',
         description: '🇮🇱 Ізраїль (+972)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^972\d{8,12}$`)],
     },
     {
         id: 'im',
@@ -1012,7 +1017,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '44',
         icon: '🇮🇲',
         description: '🇮🇲 Острів Мен (+44)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^44\d{10}$`)],
     },
     {
         id: 'in',
@@ -1022,7 +1027,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '91',
         icon: '🇮🇳',
         description: '🇮🇳 Індія (+91)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^91\d{10}$`)],
     },
     {
         id: 'io',
@@ -1032,7 +1037,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '246',
         icon: '🇮🇴',
         description: '🇮🇴 Британська територія в Індійському океані (+246)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^246\d{7}$`)],
     },
     {
         id: 'iq',
@@ -1042,7 +1047,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '964',
         icon: '🇮🇶',
         description: '🇮🇶 Ірак (+964)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^964\d{8,10}$`)],
     },
     {
         id: 'ir',
@@ -1052,7 +1057,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '98',
         icon: '🇮🇷',
         description: '🇮🇷 Іран (+98)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^98\d{6,10}$`)],
     },
     {
         id: 'is',
@@ -1062,7 +1067,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '354',
         icon: '🇮🇸',
         description: '🇮🇸 Ісландія (+354)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^354\d{7,9}$`)],
     },
     {
         id: 'it',
@@ -1072,7 +1077,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '39',
         icon: '🇮🇹',
         description: '🇮🇹 Італія (+39)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^39\d{6,11}$`)],
     },
     {
         id: 'je',
@@ -1082,7 +1087,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '44',
         icon: '🇯🇪',
         description: '🇯🇪 Джерсі (+44)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^44\d{10}$`)],
     },
     {
         id: 'jm',
@@ -1092,7 +1097,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇯🇲',
         description: '🇯🇲 Ямайка (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1(876|658)\d{7}$`)],
     },
     {
         id: 'jo',
@@ -1102,7 +1107,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '962',
         icon: '🇯🇴',
         description: '🇯🇴 Йорданія (+962)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^962\d{8,9}$`)],
     },
     {
         id: 'jp',
@@ -1112,7 +1117,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '81',
         icon: '🇯🇵',
         description: '🇯🇵 Японія (+81)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^81\d{9,10}$`)],
     },
     {
         id: 'ke',
@@ -1122,7 +1127,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '254',
         icon: '🇰🇪',
         description: '🇰🇪 Кенія (+254)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^254\d{7,9}$`)],
     },
     // 5
     {
@@ -1133,7 +1138,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '996',
         icon: '🇰🇬',
         description: '🇰🇬 Киргизстан (+996)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^996\d{9}$`)],
     },
     {
         id: 'kh',
@@ -1143,7 +1148,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '855',
         icon: '🇰🇭',
         description: '🇰🇭 Камбоджа (+855)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^855\d{8,9}$`)],
     },
     {
         id: 'ki',
@@ -1153,7 +1158,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '686',
         icon: '🇰🇮',
         description: '🇰🇮 Кірібаті (+686)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^686\d{5,8}$`)],
     },
     {
         id: 'km',
@@ -1163,7 +1168,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '269',
         icon: '🇰🇲',
         description: '🇰🇲 Коморські острови (+269)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^269\d{7}$`)],
     },
     {
         id: 'kn',
@@ -1173,7 +1178,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇰🇳',
         description: '🇰🇳 Сент-Кітс і Невіс (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1869\d{7}$`)],
     },
     {
         id: 'kp',
@@ -1183,7 +1188,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '850',
         icon: '🇰🇵',
         description: '🇰🇵 Північна Корея (+850)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^850\d{8,10}$`)],
     },
     {
         id: 'kr',
@@ -1193,7 +1198,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '82',
         icon: '🇰🇷',
         description: '🇰🇷 Південна Корея (+82)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^82\d{5,10}$`)],
     },
     {
         id: 'kw',
@@ -1203,7 +1208,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '965',
         icon: '🇰🇼',
         description: '🇰🇼 Кувейт (+965)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^965\d{8}$`)],
     },
     {
         id: 'ky',
@@ -1213,7 +1218,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇰🇾',
         description: '🇰🇾 Кайманові острови (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1345\d{7}$`)],
     },
     {
         id: 'kz',
@@ -1223,7 +1228,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '7',
         icon: '🇰🇿',
         description: '🇰🇿 Казахстан (+7)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^7[67]\d{9}$`)],
     },
     {
         id: 'la',
@@ -1233,7 +1238,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '856',
         icon: '🇱🇦',
         description: '🇱🇦 Лаос (+856)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^856\d{8,10}$`)],
     },
     {
         id: 'lb',
@@ -1243,7 +1248,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '961',
         icon: '🇱🇧',
         description: '🇱🇧 Ліван (+961)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^961\d{7,8}$`)],
     },
     {
         id: 'lc',
@@ -1253,7 +1258,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇱🇨',
         description: '🇱🇨 Сент-Люсія (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1758\d{7}$`)],
     },
     {
         id: 'li',
@@ -1263,7 +1268,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '423',
         icon: '🇱🇮',
         description: '🇱🇮 Ліхтенштейн (+423)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^423\d{7,9}$`)],
     },
     {
         id: 'lk',
@@ -1273,7 +1278,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '94',
         icon: '🇱🇰',
         description: '🇱🇰 Шрі-Ланка (+94)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^94\d{9}$`)],
     },
     {
         id: 'lr',
@@ -1283,7 +1288,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '231',
         icon: '🇱🇷',
         description: '🇱🇷 Ліберія (+231)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^231\d{7,9}$`)],
     },
     {
         id: 'ls',
@@ -1293,7 +1298,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '266',
         icon: '🇱🇸',
         description: '🇱🇸 Лесото (+266)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^266\d{8}$`)],
     },
     {
         id: 'lt',
@@ -1303,7 +1308,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '370',
         icon: '🇱🇹',
         description: '🇱🇹 Литва (+370)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^370\d{8}$`)],
     },
     {
         id: 'lu',
@@ -1313,7 +1318,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '352',
         icon: '🇱🇺',
         description: '🇱🇺 Люксембург (+352)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^352\d{4,11}$`)],
     },
     {
         id: 'lv',
@@ -1323,7 +1328,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '371',
         icon: '🇱🇻',
         description: '🇱🇻 Латвія (+371)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^371\d{8}$`)],
     },
     {
         id: 'ly',
@@ -1333,7 +1338,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '218',
         icon: '🇱🇾',
         description: '🇱🇾 Лівія (+218)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^218\d{8,9}$`)],
     },
     {
         id: 'ma',
@@ -1343,7 +1348,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '212',
         icon: '🇲🇦',
         description: '🇲🇦 Марокко (+212)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^212\d{9}$`)],
     },
     {
         id: 'mc',
@@ -1353,7 +1358,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '377',
         icon: '🇲🇨',
         description: '🇲🇨 Монако (+377)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^377\d{8,9}$`)],
     },
     {
         id: 'md',
@@ -1363,7 +1368,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '373',
         icon: '🇲🇩',
         description: '🇲🇩 Молдова (+373)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^373\d{8}$`)],
     },
     // 6
     {
@@ -1374,7 +1379,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '382',
         icon: '🇲🇪',
         description: '🇲🇪 Чорногорія (+382)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^382\d{8}$`)],
     },
     {
         id: 'mf',
@@ -1384,7 +1389,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '590',
         icon: '🇲🇫',
         description: '🇲🇫 Сен-Мартен (+590)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^590\d{9}$`)],
     },
     {
         id: 'mg',
@@ -1394,7 +1399,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '261',
         icon: '🇲🇬',
         description: '🇲🇬 Мадагаскар (+261)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^261\d{9}$`)],
     },
     {
         id: 'mh',
@@ -1404,7 +1409,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '692',
         icon: '🇲🇭',
         description: '🇲🇭 Маршаллові Острови (+692)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^692\d{7}$`)],
     },
     {
         id: 'mk',
@@ -1414,7 +1419,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '389',
         icon: '🇲🇰',
         description: '🇲🇰 Північна Македонія (+389)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^389\d{8}$`)],
     },
     {
         id: 'ml',
@@ -1424,7 +1429,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '223',
         icon: '🇲🇱',
         description: '🇲🇱 Малі (+223)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^223\d{8}$`)],
     },
     {
         id: 'mm',
@@ -1434,7 +1439,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '95',
         icon: '🇲🇲',
         description: "🇲🇲 М'янма (+95)",
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^95\d{6,10}$`)],
     },
     {
         id: 'mn',
@@ -1444,7 +1449,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '976',
         icon: '🇲🇳',
         description: '🇲🇳 Монголія (+976)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^976\d{8,10}$`)],
     },
     {
         id: 'mo',
@@ -1454,7 +1459,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '853',
         icon: '🇲🇴',
         description: '🇲🇴 Макао (+853)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^853\d{8}$`)],
     },
     {
         id: 'mp',
@@ -1464,7 +1469,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇲🇵',
         description: '🇲🇵 Північні Маріанські острови (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1670\d{7}$`)],
     },
     {
         id: 'mq',
@@ -1474,7 +1479,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '596',
         icon: '🇲🇶',
         description: '🇲🇶 Мартиніка (+596)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^596\d{9}$`)],
     },
     {
         id: 'mr',
@@ -1484,7 +1489,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '222',
         icon: '🇲🇷',
         description: '🇲🇷 Мавританія (+222)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^222\d{8}$`)],
     },
     {
         id: 'ms',
@@ -1494,7 +1499,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇲🇸',
         description: '🇲🇸 Монтсеррат (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1664\d{7}$`)],
     },
     {
         id: 'mt',
@@ -1504,7 +1509,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '356',
         icon: '🇲🇹',
         description: '🇲🇹 Мальта (+356)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^356\d{8}$`)],
     },
     {
         id: 'mu',
@@ -1514,7 +1519,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '230',
         icon: '🇲🇺',
         description: '🇲🇺 Маврикій (+230)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^230\d{7,8}$`)],
     },
     {
         id: 'mv',
@@ -1524,7 +1529,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '960',
         icon: '🇲🇻',
         description: '🇲🇻 Мальдіви (+960)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^960\d{7}$`)],
     },
     {
         id: 'mw',
@@ -1534,7 +1539,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '265',
         icon: '🇲🇼',
         description: '🇲🇼 Малаві (+265)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^265\d{7,9}$`)],
     },
     {
         id: 'mx',
@@ -1544,7 +1549,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '52',
         icon: '🇲🇽',
         description: '🇲🇽 Мексика (+52)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^52\d{10}$`)],
     },
     {
         id: 'my',
@@ -1554,7 +1559,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '60',
         icon: '🇲🇾',
         description: '🇲🇾 Малайзія (+60)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^60\d{8,10}$`)],
     },
     {
         id: 'mz',
@@ -1564,7 +1569,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '258',
         icon: '🇲🇿',
         description: '🇲🇿 Мозамбік (+258)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^258\d{8,9}$`)],
     },
     {
         id: 'na',
@@ -1574,7 +1579,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '264',
         icon: '🇳🇦',
         description: '🇳🇦 Намібія (+264)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^264\d{8,9}$`)],
     },
     {
         id: 'nc',
@@ -1584,7 +1589,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '687',
         icon: '🇳🇨',
         description: '🇳🇨 Нова Каледонія (+687)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^687\d{6}$`)],
     },
     {
         id: 'ne',
@@ -1594,7 +1599,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '227',
         icon: '🇳🇪',
         description: '🇳🇪 Нігер (+227)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^227\d{8}$`)],
     },
     {
         id: 'nf',
@@ -1604,7 +1609,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '672',
         icon: '🇳🇫',
         description: '🇳🇫 Острів Норфолк (+672)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^672\d{6}$`)],
     },
     // 7
     {
@@ -1615,7 +1620,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '234',
         icon: '🇳🇬',
         description: '🇳🇬 Нігерія (+234)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^234\d{8,10}$`)],
     },
     {
         id: 'ni',
@@ -1625,7 +1630,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '505',
         icon: '🇳🇮',
         description: '🇳🇮 Нікарагуа (+505)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^505\d{8}$`)],
     },
     {
         id: 'nl',
@@ -1635,7 +1640,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '31',
         icon: '🇳🇱',
         description: '🇳🇱 Нідерланди (+31)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^31\d{9,11}$`)],
     },
     {
         id: 'no',
@@ -1645,7 +1650,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '47',
         icon: '🇳🇴',
         description: '🇳🇴 Норвегія (+47)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^47\d{8}$`)],
     },
     {
         id: 'np',
@@ -1655,7 +1660,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '977',
         icon: '🇳🇵',
         description: '🇳🇵 Непал (+977)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^977\d{8,10}$`)],
     },
     {
         id: 'nr',
@@ -1665,7 +1670,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '674',
         icon: '🇳🇷',
         description: '🇳🇷 Науру (+674)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^674\d{7}$`)],
     },
     {
         id: 'nu',
@@ -1675,7 +1680,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '683',
         icon: '🇳🇺',
         description: '🇳🇺 Ніуе (+683)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^683\d{4,7}$`)],
     },
     {
         id: 'nz',
@@ -1685,7 +1690,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '64',
         icon: '🇳🇿',
         description: '🇳🇿 Нова Зеландія (+64)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^64\d{8,10}$`)],
     },
     {
         id: 'om',
@@ -1695,7 +1700,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '968',
         icon: '🇴🇲',
         description: '🇴🇲 Оман (+968)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^968\d{8}$`)],
     },
     {
         id: 'pa',
@@ -1705,7 +1710,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '507',
         icon: '🇵🇦',
         description: '🇵🇦 Панама (+507)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^507\d{7,8}$`)],
     },
     {
         id: 'pe',
@@ -1715,7 +1720,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '51',
         icon: '🇵🇪',
         description: '🇵🇪 Перу (+51)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^51\d{8,9}$`)],
     },
     {
         id: 'pf',
@@ -1725,7 +1730,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '689',
         icon: '🇵🇫',
         description: '🇵🇫 Французька Полінезія (+689)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^689\d{8}$`)],
     },
     {
         id: 'pg',
@@ -1735,7 +1740,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '675',
         icon: '🇵🇬',
         description: '🇵🇬 Папуа-Нова Гвінея (+675)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^675\d{7,8}$`)],
     },
     {
         id: 'ph',
@@ -1745,7 +1750,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '63',
         icon: '🇵🇭',
         description: '🇵🇭 Філіппіни (+63)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^63\d{6,10}$`)],
     },
     {
         id: 'pk',
@@ -1755,7 +1760,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '92',
         icon: '🇵🇰',
         description: '🇵🇰 Пакистан (+92)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^92\d{9,10}$`)],
     },
     {
         id: 'pl',
@@ -1765,7 +1770,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '48',
         icon: '🇵🇱',
         description: '🇵🇱 Польща (+48)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^48\d{9}$`)],
     },
     {
         id: 'pm',
@@ -1775,7 +1780,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '508',
         icon: '🇵🇲',
         description: "🇵🇲 Сен-П'єр і Мікелон (+508)",
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^508\d{6,9}$`)],
     },
     {
         id: 'pr',
@@ -1785,7 +1790,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇵🇷',
         description: '🇵🇷 Пуерто-Рико (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1(787|939)\d{7}$`)],
     },
     {
         id: 'ps',
@@ -1795,7 +1800,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '970',
         icon: '🇵🇸',
         description: '🇵🇸 Палестина (+970)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^970\d{8,9}$`)],
     },
     {
         id: 'pt',
@@ -1805,7 +1810,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '351',
         icon: '🇵🇹',
         description: '🇵🇹 Португалія (+351)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^351\d{9}$`)],
     },
     {
         id: 'pw',
@@ -1815,7 +1820,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '680',
         icon: '🇵🇼',
         description: '🇵🇼 Палау (+680)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^680\d{7}$`)],
     },
     {
         id: 'py',
@@ -1825,7 +1830,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '595',
         icon: '🇵🇾',
         description: '🇵🇾 Парагвай (+595)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^595\d{7,9}$`)],
     },
     // 8
     {
@@ -1836,7 +1841,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '974',
         icon: '🇶🇦',
         description: '🇶🇦 Катар (+974)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^974\d{8}$`)],
     },
     {
         id: 're',
@@ -1846,7 +1851,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '262',
         icon: '🇷🇪',
         description: '🇷🇪 Реюньйон (+262)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^262\d{9}$`)],
     },
     {
         id: 'ro',
@@ -1856,7 +1861,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '40',
         icon: '🇷🇴',
         description: '🇷🇴 Румунія (+40)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^40\d{6,9}$`)],
     },
     {
         id: 'rs',
@@ -1866,7 +1871,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '381',
         icon: '🇷🇸',
         description: '🇷🇸 Сербія (+381)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^381\d{7,12}$`)],
     },
     {
         id: 'ru',
@@ -1876,7 +1881,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '7',
         icon: '🇷🇺',
         description: '🇷🇺 Росія (+7)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^7[3489]\d{9}$`)],
     },
     {
         id: 'rw',
@@ -1886,7 +1891,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '250',
         icon: '🇷🇼',
         description: '🇷🇼 Руанда (+250)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^250\d{9}$`)],
     },
     {
         id: 'sa',
@@ -1896,7 +1901,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '966',
         icon: '🇸🇦',
         description: '🇸🇦 Саудівська Аравія (+966)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^966\d{9}$`)],
     },
     {
         id: 'sb',
@@ -1906,7 +1911,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '677',
         icon: '🇸🇧',
         description: '🇸🇧 Соломонові Острови (+677)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^677\d{5,7}$`)],
     },
     {
         id: 'sc',
@@ -1916,7 +1921,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '248',
         icon: '🇸🇨',
         description: '🇸🇨 Сейшельські Острови (+248)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^248\d{7}$`)],
     },
     {
         id: 'sd',
@@ -1926,7 +1931,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '249',
         icon: '🇸🇩',
         description: '🇸🇩 Судан (+249)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^249\d{9}$`)],
     },
     {
         id: 'se',
@@ -1936,7 +1941,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '46',
         icon: '🇸🇪',
         description: '🇸🇪 Швеція (+46)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^46\d{7,9}$`)],
     },
     {
         id: 'sg',
@@ -1946,7 +1951,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '65',
         icon: '🇸🇬',
         description: '🇸🇬 Сінгапур (+65)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^65\d{8}$`)],
     },
     {
         id: 'sh',
@@ -1956,7 +1961,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '290',
         icon: '🇸🇭',
         description: '🇸🇭 Острів Святої Єлени (+290)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^290\d{4,5}$`)],
     },
     {
         id: 'si',
@@ -1966,7 +1971,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '386',
         icon: '🇸🇮',
         description: '🇸🇮 Словенія (+386)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^386\d{8}$`)],
     },
     {
         id: 'sj',
@@ -1976,7 +1981,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '47',
         icon: '🇸🇯',
         description: '🇸🇯 Шпіцберген та Ян-Маєн (+47)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^47\d{8}$`)],
     },
     {
         id: 'sk',
@@ -1986,7 +1991,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '421',
         icon: '🇸🇰',
         description: '🇸🇰 Словаччина (+421)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^421\d{6,9}$`)],
     },
     {
         id: 'sl',
@@ -1996,7 +2001,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '232',
         icon: '🇸🇱',
         description: '🇸🇱 Сьєрра-Леоне (+232)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^232\d{8}$`)],
     },
     {
         id: 'sm',
@@ -2006,7 +2011,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '378',
         icon: '🇸🇲',
         description: '🇸🇲 Сан-Марино (+378)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^378\d{6,10}$`)],
     },
     {
         id: 'sn',
@@ -2016,7 +2021,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '221',
         icon: '🇸🇳',
         description: '🇸🇳 Сенегал (+221)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^221\d{9}$`)],
     },
     {
         id: 'so',
@@ -2026,7 +2031,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '252',
         icon: '🇸🇴',
         description: '🇸🇴 Сомалі (+252)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^252\d{6,9}$`)],
     },
     {
         id: 'sr',
@@ -2036,7 +2041,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '597',
         icon: '🇸🇷',
         description: '🇸🇷 Суринам (+597)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^597\d{6,7}$`)],
     },
     {
         id: 'ss',
@@ -2046,7 +2051,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '211',
         icon: '🇸🇸',
         description: '🇸🇸 Південний Судан (+211)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^211\d{9}$`)],
     },
     {
         id: 'st',
@@ -2056,7 +2061,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '239',
         icon: '🇸🇹',
         description: '🇸🇹 Сан-Томе і Принсіпі (+239)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^239\d{7}$`)],
     },
     {
         id: 'sv',
@@ -2066,7 +2071,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '503',
         icon: '🇸🇻',
         description: '🇸🇻 Сальвадор (+503)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^503\d{8}$`)],
     },
     {
         id: 'sx',
@@ -2076,7 +2081,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇸🇽',
         description: '🇸🇽 Сінт-Мартен (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1721\d{7}$`)],
     },
     {
         id: 'sy',
@@ -2086,7 +2091,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '963',
         icon: '🇸🇾',
         description: '🇸🇾 Сирія (+963)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^963\d{8,9}$`)],
     },
     {
         id: 'sz',
@@ -2096,7 +2101,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '268',
         icon: '🇸🇿',
         description: '🇸🇿 Есватіні (+268)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^268\d{8}$`)],
     },
     {
         id: 'tc',
@@ -2106,7 +2111,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇹🇨',
         description: '🇹🇨 Теркс і Кайкос (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1649\d{7}$`)],
     },
     {
         id: 'td',
@@ -2116,7 +2121,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '235',
         icon: '🇹🇩',
         description: '🇹🇩 Чад (+235)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^235\d{8}$`)],
     },
     {
         id: 'tg',
@@ -2126,7 +2131,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '228',
         icon: '🇹🇬',
         description: '🇹🇬 Того (+228)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^228\d{8}$`)],
     },
     {
         id: 'th',
@@ -2136,7 +2141,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '66',
         icon: '🇹🇭',
         description: '🇹🇭 Таїланд (+66)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^66\d{8,9}$`)],
     },
     {
         id: 'tj',
@@ -2146,7 +2151,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '992',
         icon: '🇹🇯',
         description: '🇹🇯 Таджикистан (+992)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^992\d{9}$`)],
     },
     {
         id: 'tk',
@@ -2156,7 +2161,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '690',
         icon: '🇹🇰',
         description: '🇹🇰 Токелау (+690)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^690\d{4,7}$`)],
     },
     {
         id: 'tl',
@@ -2166,7 +2171,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '670',
         icon: '🇹🇱',
         description: '🇹🇱 Східний Тимор (+670)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^670\d{7,8}$`)],
     },
     {
         id: 'tm',
@@ -2176,7 +2181,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '993',
         icon: '🇹🇲',
         description: '🇹🇲 Туркменістан (+993)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^993\d{8}$`)],
     },
     {
         id: 'tn',
@@ -2186,7 +2191,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '216',
         icon: '🇹🇳',
         description: '🇹🇳 Туніс (+216)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^216\d{8}$`)],
     },
     {
         id: 'to',
@@ -2196,7 +2201,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '676',
         icon: '🇹🇴',
         description: '🇹🇴 Тонга (+676)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^676\d{5,7}$`)],
     },
     {
         id: 'tr',
@@ -2206,7 +2211,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '90',
         icon: '🇹🇷',
         description: '🇹🇷 Туреччина (+90)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^90\d{10}$`)],
     },
     {
         id: 'tt',
@@ -2216,7 +2221,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇹🇹',
         description: '🇹🇹 Тринідад і Тобаго (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1868\d{7}$`)],
     },
     {
         id: 'tv',
@@ -2226,7 +2231,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '688',
         icon: '🇹🇻',
         description: '🇹🇻 Тувалу (+688)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^688\d{5,7}$`)],
     },
     {
         id: 'tw',
@@ -2236,7 +2241,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '886',
         icon: '🇹🇼',
         description: '🇹🇼 Тайвань (+886)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^886\d{8,9}$`)],
     },
     {
         id: 'tz',
@@ -2246,7 +2251,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '255',
         icon: '🇹🇿',
         description: '🇹🇿 Танзанія (+255)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^255\d{9}$`)],
     },
     {
         id: 'ua',
@@ -2266,7 +2271,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '256',
         icon: '🇺🇬',
         description: '🇺🇬 Уганда (+256)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^256\d{9}$`)],
     },
     {
         id: 'us',
@@ -2276,7 +2281,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇺🇸',
         description: '🇺🇸 США (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1[2-9]\d{9}$`)],
     },
     {
         id: 'uy',
@@ -2286,7 +2291,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '598',
         icon: '🇺🇾',
         description: '🇺🇾 Уругвай (+598)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^598\d{8}$`)],
     },
     {
         id: 'uz',
@@ -2296,7 +2301,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '998',
         icon: '🇺🇿',
         description: '🇺🇿 Узбекистан (+998)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^998\d{9}$`)],
     },
     {
         id: 'va',
@@ -2306,7 +2311,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '39',
         icon: '🇻🇦',
         description: '🇻🇦 Ватикан (+39)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^39\d{6,11}$`)],
     },
     {
         id: 'vc',
@@ -2316,7 +2321,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇻🇨',
         description: '🇻🇨 Сент-Вінсент і Гренадини (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1784\d{7}$`)],
     },
     {
         id: 've',
@@ -2326,7 +2331,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '58',
         icon: '🇻🇪',
         description: '🇻🇪 Венесуела (+58)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^58\d{10}$`)],
     },
     {
         id: 'vg',
@@ -2336,7 +2341,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇻🇬',
         description: '🇻🇬 Британські Віргінські острови (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1284\d{7}$`)],
     },
     {
         id: 'vi',
@@ -2346,7 +2351,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '1',
         icon: '🇻🇮',
         description: '🇻🇮 Американські Віргінські острови (+1)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^1340\d{7}$`)],
     },
     {
         id: 'vn',
@@ -2356,7 +2361,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '84',
         icon: '🇻🇳',
         description: "🇻🇳 В'єтнам (+84)",
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^84\d{9,10}$`)],
     },
     {
         id: 'vu',
@@ -2366,7 +2371,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '678',
         icon: '🇻🇺',
         description: '🇻🇺 Вануату (+678)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^678\d{5,7}$`)],
     },
     {
         id: 'wf',
@@ -2376,7 +2381,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '681',
         icon: '🇼🇫',
         description: '🇼🇫 Уолліс і Футуна (+681)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^681\d{6}$`)],
     },
     {
         id: 'ws',
@@ -2386,7 +2391,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '685',
         icon: '🇼🇸',
         description: '🇼🇸 Самоа (+685)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^685\d{5,10}$`)],
     },
     {
         id: 'ye',
@@ -2396,7 +2401,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '967',
         icon: '🇾🇪',
         description: '🇾🇪 Ємен (+967)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^967\d{7,9}$`)],
     },
     {
         id: 'yt',
@@ -2406,7 +2411,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '262',
         icon: '🇾🇹',
         description: '🇾🇹 Майотта (+262)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^262\d{9}$`)],
     },
     {
         id: 'za',
@@ -2416,7 +2421,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '27',
         icon: '🇿🇦',
         description: '🇿🇦 ПАР (+27)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^27\d{5,9}$`)],
     },
     {
         id: 'zm',
@@ -2426,7 +2431,7 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '260',
         icon: '🇿🇲',
         description: '🇿🇲 Замбія (+260)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^260\d{9}$`)],
     },
     {
         id: 'zw',
@@ -2436,6 +2441,6 @@ export const phoneCodes: InputPhoneCodeItem[] = [
         value: '263',
         icon: '🇿🇼',
         description: '🇿🇼 Зімбабве (+263)',
-        validation: [],
+        validation: [toPhoneValidation(String.raw`^263\d{5,10}$`)],
     },
 ]

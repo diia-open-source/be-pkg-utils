@@ -287,4 +287,49 @@ describe('Public service utils', () => {
             })
         })
     })
+
+    describe('getInputPhoneCodeItems', () => {
+        it('should return a validation of the full number for every code', () => {
+            const codes = PublicServiceUtils.getInputPhoneCodeItems()
+
+            for (const { value, validation } of codes) {
+                expect(validation).toHaveLength(1)
+                expect(validation[0].regexp.startsWith(`^${value}`)).toBe(true)
+            }
+        })
+    })
+
+    describe('isPhoneNumberValid', () => {
+        it.each([
+            ['48123456789', 'pl'],
+            ['+48123456789', 'pl'],
+            ['380501234567', 'ua'],
+            ['12025550123', 'us'],
+            ['18095550123', 'do'],
+            ['18295550123', 'do'],
+            ['18495550123', 'do'],
+            ['18765550123', 'jm'],
+            ['17875550123', 'pr'],
+            ['77011234567', 'kz'],
+            ['79161234567', 'ru'],
+            ['447400123456', 'gb'],
+            ['4915123456789', 'de'],
+        ])('should accept %s for %s', (phoneNumber, phoneCodeValue) => {
+            expect(PublicServiceUtils.isPhoneNumberValid(phoneNumber, phoneCodeValue)).toBe(true)
+        })
+
+        it.each([
+            ['4812345678', 'pl', 'is too short'],
+            ['481234567890', 'pl', 'is too long'],
+            ['49123456789', 'pl', 'has the code of another country'],
+            ['48 123 456 789', 'pl', 'is formatted'],
+            ['', 'pl', 'is empty'],
+            ['380001234567', 'ua', 'has an unknown operator code'],
+            ['17875550123', 'do', 'has the area code of another country with the same code'],
+            ['79161234567', 'kz', 'has the prefix of another country with the same code'],
+            ['48123456789', 'xx', 'has an unknown phone code'],
+        ])('should reject %s for %s as it %s', (phoneNumber, phoneCodeValue) => {
+            expect(PublicServiceUtils.isPhoneNumberValid(phoneNumber, phoneCodeValue)).toBe(false)
+        })
+    })
 })
