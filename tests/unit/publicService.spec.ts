@@ -8,6 +8,14 @@ import { emailRuValidation, emailValidation, phoneNumberWithoutPlusValidation } 
 import { PublicServiceUtils } from '../../src'
 import { AuthProviderName } from '../../src/interfaces/publicService'
 
+function toLongestPhoneNumber(regexp: string): string {
+    return regexp
+        .replaceAll(/^\^|\$$/g, '')
+        .replaceAll(/\[(\d)[^\]]*\]/g, '$1')
+        .replaceAll(/\((\d+)(?:\|[^)]*)?\)/g, '$1')
+        .replaceAll(/\\d\{(?:\d+,)?(\d+)\}/g, (_, max: string) => '5'.repeat(Number(max)))
+}
+
 describe('Public service utils', () => {
     const testKit = new TestKit()
 
@@ -296,6 +304,24 @@ describe('Public service utils', () => {
                 expect(validation).toHaveLength(1)
                 expect(validation[0].regexp.startsWith(`^${value}`)).toBe(true)
             }
+        })
+
+        it.each(PublicServiceUtils.getInputPhoneCodeItems())(
+            'should return a mask and a placeholder of the number without the country code: $id',
+            ({ id, value, maskCode, placeholder, validation: [{ regexp }] }) => {
+                const length = value.length + String(maskCode).replaceAll(' ', '').length
+                const phoneNumber = toLongestPhoneNumber(regexp).slice(0, length)
+
+                expect(String(placeholder).replaceAll('0', '#')).toBe(maskCode)
+                expect(phoneNumber).toHaveLength(length)
+                expect(PublicServiceUtils.isPhoneNumberValid(phoneNumber, id)).toBe(true)
+            },
+        )
+
+        it('should return the polish mask of the national number', () => {
+            const [code] = PublicServiceUtils.getInputPhoneCodeItems(['pl'])
+
+            expect(code).toMatchObject({ maskCode: '### ### ###', placeholder: '000 000 000' })
         })
     })
 
