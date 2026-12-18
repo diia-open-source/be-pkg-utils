@@ -7,6 +7,7 @@ import {
     AppUser,
     EResidentSession,
     EResidentTokenData,
+    OnApplicationReady,
     OnBeforeApplicationShutdown,
     OnDestroy,
     OnHealthCheck,
@@ -105,6 +106,10 @@ export const Guards = {
 
     hasOnBeforeApplicationShutdownHook(instance: unknown): instance is OnBeforeApplicationShutdown {
         return isFunction((instance as OnBeforeApplicationShutdown)?.onBeforeApplicationShutdown)
+    },
+
+    hasOnApplicationReadyHook(instance: unknown): instance is OnApplicationReady {
+        return isFunction((instance as OnApplicationReady)?.onApplicationReady)
     },
 
     isSettledError(value: PromiseSettledResult<unknown>): value is PromiseRejectedResult {

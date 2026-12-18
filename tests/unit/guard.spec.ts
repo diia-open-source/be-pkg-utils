@@ -228,6 +228,27 @@ describe('Guards', () => {
 
             expect(result).toBeFalsy()
         })
+
+        it('should return true if instance has onApplicationReady method', () => {
+            // Arrange
+            const instance = {
+                onApplicationReady: vi.fn<() => Promise<void>>(),
+            }
+
+            // Act
+            const result = Guards.hasOnApplicationReadyHook(instance)
+
+            // Assert
+            expect(result).toBe(true)
+        })
+
+        it('should return false if onApplicationReady is not a method', () => {
+            // Act
+            const result = Guards.hasOnApplicationReadyHook({ onApplicationReady: true })
+
+            // Assert
+            expect(result).toBe(false)
+        })
     })
 
     describe('isSettledError', () => {
