@@ -1,6 +1,6 @@
 {
     "name": "@diia-inhouse/utils",
-    "version": "6.6.1",
+    "version": "6.6.2",
     "description": "Generic utils",
     "license": "SEE LICENSE IN LICENSE.md",
     "author": "diia-team",
@@ -30,7 +30,7 @@
         "test:watch": "vitest watch"
     },
     "dependencies": {
-        "@diia-inhouse/design-system": "5.42.0",
+        "@diia-inhouse/design-system": "5.43.0",
         "@types/luxon": "3.7.6",
         "bson": "7.3.4",
         "compare-versions": "6.1.1",
@@ -42,11 +42,11 @@
     },
     "devDependencies": {
         "@diia-inhouse/configs": "7.6.0",
-        "@diia-inhouse/errors": "2.3.52",
+        "@diia-inhouse/errors": "2.3.53",
         "@diia-inhouse/oxc-config": "6.2.2",
-        "@diia-inhouse/test": "8.4.18",
+        "@diia-inhouse/test": "8.4.19",
         "@diia-inhouse/types": "14.16.0",
-        "@diia-inhouse/validators": "2.3.3",
+        "@diia-inhouse/validators": "4.0.1",
         "@slack/types": "3.3.1",
         "@types/fast-levenshtein": "0.0.4",
         "@types/lodash": "4.17.27",
